@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>TOEFL Speaking 2026 · Integrated & Independent · Simulator + Flashcards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7fc;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #1a2b4a;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            border-bottom: 3px solid #c45a32;
+            display: inline-block;
+            width: auto;
+            padding-bottom: 8px;
+        }
+
+        .header-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #2c3e66;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .exam-info {
+            background: #eef2ff;
+            border-radius: 20px;
+            padding: 16px 24px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-left: 6px solid #c45a32;
+        }
+
+        .exam-info span {
+            font-weight: bold;
+            color: #1a2b4a;
+        }
+
+        .flashcards-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            background: #1a2b4a;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .part-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .part-tab {
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .part-tab.part1 { background: #b84a2c; color: white; }
+        .part-tab.part2 { background: #9e3d22; color: white; }
+        .part-tab.part3 { background: #7a2e17; color: white; }
+        .part-tab.active { transform: scale(1.02); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .part-tab:hover { opacity: 0.85; transform: translateY(-2px); }
+
+        .flashcards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .flashcard {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border-top: 6px solid;
+        }
+
+        .flashcard:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.12);
+        }
+
+        .flashcard-header {
+            background: #f8fafc;
+            padding: 18px 20px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .flashcard-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.2s ease;
+            background: white;
+        }
+
+        .flashcard-content.active {
+            max-height: 800px;
+            padding: 20px;
+            transition: max-height 0.5s ease-in;
+        }
+
+        .criteria-badge {
+            background: #c45a32;
+            color: white;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .band-highlight {
+            background: #eef2ff;
+            padding: 12px;
+            border-radius: 16px;
+            margin: 15px 0;
+            border-left: 5px solid #c45a32;
+        }
+
+        .example-text {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 12px;
+            font-style: italic;
+            margin: 12px 0;
+        }
+
+        .practice-area {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .speaking-prompt {
+            background: #fff8eb;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border-left: 8px solid #c45a32;
+        }
+
+        .speaking-prompt h3 {
+            color: #1a2b4a;
+            margin-bottom: 10px;
+        }
+
+        .part-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .part-indicator.part1 { background: #b84a2c; color: white; }
+        .part-indicator.part2 { background: #9e3d22; color: white; }
+        .part-indicator.part3 { background: #7a2e17; color: white; }
+
+        .audio-script {
+            background: #f0f4f8;
+            padding: 16px;
+            border-radius: 16px;
+            margin: 15px 0;
+            border-left: 4px solid #c45a32;
+            font-style: normal;
+        }
+
+        .audio-script strong {
+            color: #1a2b4a;
+        }
+
+        textarea {
+            width: 100%;
+            height: 220px;
+            padding: 18px;
+            font-family: 'Segoe UI', monospace;
+            font-size: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            resize: vertical;
+            transition: 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #c45a32;
+            box-shadow: 0 0 0 3px rgba(196, 90, 50, 0.2);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #c45a32;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #a04428;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #2c3e66;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #1f2c4b;
+        }
+
+        .feedback-container {
+            margin-top: 30px;
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .criteria-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .criteria-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .microphone-tip {
+            background: #e0f2fe;
+            padding: 10px;
+            border-radius: 20px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+            .flashcards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-container">
+    <h1>🎙️ TOEFL Speaking · 2026</h1>
+    <div class="subtitle">Independent · Integrated · Academic | Simulator + Flashcards por Tarefa</div>
+</div>
+
+<div class="exam-info">
+    📌 <span>Estrutura TOEFL iBT Speaking (2026):</span> 4 tarefas, ~17 minutos.<br>
+    🗣️ <strong>Tarefa 1 (Independent):</strong> opinião pessoal (15s prep / 45s resposta).<br>
+    📚 <strong>Tarefas 2, 3, 4 (Integrated):</strong> leitura + áudio + síntese (30s prep / 60s resposta).<br>
+    💡 <strong>Pontuação:</strong> 0–30, avaliado por Delivery, Language Use & Topic Development.
+</div>
+
+<!-- FLASHCARDS POR TAREFA -->
+<div class="flashcards-section">
+    <div class="part-tabs">
+        <button class="part-tab part1 active" onclick="showPart('part1')">📘 Tarefa 1 · Independent</button>
+        <button class="part-tab part2" onclick="showPart('part2')">📙 Tarefa 2 · Integrated (Campus)</button>
+        <button class="part-tab part3" onclick="showPart('part3')">📗 Tarefas 3/4 · Integrated (Acadêmico)</button>
+    </div>
+    
+    <div id="part1-flashcards" class="flashcards-grid">
+        <!-- Flashcard Tarefa 1 -->
+        <div class="flashcard" style="border-top-color: #b84a2c;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>🗣️💡</span> Tarefa 1 · Independent</div>
+            <div class="flashcard-content">
+                <p><strong>Objetivo:</strong> Defender uma opinião clara com exemplos pessoais. 15s prep / 45s fala.</p>
+                <div class="band-highlight">
+                    🔑 <strong>Dicas:</strong> Estrutura: posição + 2 razões + exemplo. Use transições simples: "first", "for example", "in addition".
+                </div>
+                <div class="example-text">✅ Exemplo: "I strongly prefer studying in groups because it encourages collaboration. For instance, in my biology class..."</div>
+            </div>
+        </div>
+        <div class="flashcard" style="border-top-color: #b84a2c;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>📚✨</span> Tarefa 1 · Vocabulário</div>
+            <div class="flashcard-content">
+                <p>Use linguagem persuasiva e adjetivos específicos. Evite repetição.</p>
+                <div class="band-highlight">⭐ Em vez de "good" → "beneficial", "effective", "engaging".</div>
+            </div>
+        </div>
+        <div class="flashcard" style="border-top-color: #b84a2c;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>⏱️📏</span> Tarefa 1 · Tempo & Organização</div>
+            <div class="flashcard-content">
+                <p>Treine com cronômetro: 15s para esboçar duas ideias principais.</p>
+                <div class="example-text">🎤 Use frases curtas e diretas. Conclusão em 5 segundos.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="part2-flashcards" class="flashcards-grid hidden">
+        <div class="flashcard" style="border-top-color: #9e3d22;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>📖🎧</span> Tarefa 2 · Integrated (Campus)</div>
+            <div class="flashcard-content">
+                <p><strong>Leitura</strong> (anúncio) + <strong>áudio</strong> (opinião de estudante). Síntese: resuma a posição do aluno e os motivos.</p>
+                <div class="band-highlight">📌 Use: "The student disagrees with the proposal because...", "He argues that..."</div>
+            </div>
+        </div>
+        <div class="flashcard" style="border-top-color: #9e3d22;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>📝🔄</span> Tarefa 2 · Estrutura</div>
+            <div class="flashcard-content">
+                <p>30s prep: anote o ponto principal da leitura e os dois motivos do áudio.</p>
+                <div class="example-text">💡 "According to the reading, the university plans to... However, the man opposes this because..."</div>
+            </div>
+        </div>
+        <div class="flashcard" style="border-top-color: #9e3d22;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>🎧📊</span> Tarefa 2 · Coesão</div>
+            <div class="flashcard-content">
+                <p>Use conectivos de contraste: "although", "while", "on the other hand".</p>
+                <div class="band-highlight">✅ Pratique com áudios reais (TOEFL Practice Online).</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="part3-flashcards" class="flashcards-grid hidden">
+        <div class="flashcard" style="border-top-color: #7a2e17;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>🧠📚</span> Tarefas 3/4 · Integrated Acadêmico</div>
+            <div class="flashcard-content">
+                <p><strong>Leitura</strong> (conceito) + <strong>áudio</strong> (exemplo/aplicação). Explique o conceito e como o exemplo ilustra.</p>
+                <div class="band-highlight">🔑 Estrutura: "The concept of X is defined as... The professor illustrates this with..."</div>
+            </div>
+        </div>
+        <div class="flashcard" style="border-top-color: #7a2e17;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>⚖️🔬</span> Tarefas 3/4 · Vocabulário Acadêmico</div>
+            <div class="flashcard-content">
+                <p>Use termos do texto: "phenomenon", "hypothesis", "demonstrates", "consistent with".</p>
+                <div class="example-text">📌 Exemplo: "This example effectively demonstrates the principle of supply and demand."</div>
+            </div>
+        </div>
+        <div class="flashcard" style="border-top-color: #7a2e17;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>🎤🎯</span> Tarefas 3/4 · Síntese</div>
+            <div class="flashcard-content">
+                <p>Mantenha o foco na relação entre leitura e áudio. Evite opinião pessoal.</p>
+                <div class="band-highlight">🎧 Dica: anote palavras-chave durante o áudio (30s).</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SIMULADOR POR TAREFA -->
+<div class="practice-area">
+    <div class="speaking-prompt" id="dynamicPromptArea">
+        <h3>🎲 Simulador TOEFL · Perguntas 2025/2026</h3>
+        <div id="partIndicator" class="part-indicator part1">📘 Tarefa 1 · Independent</div>
+        <p id="promptText"><strong>Pergunta:</strong> Clique em "Nova Pergunta" para gerar um tópico da tarefa selecionada.</p>
+        <div id="audioScriptContainer" class="audio-script hidden">
+            <strong>🎧 Áudio (simulado):</strong> <span id="audioScriptContent"></span>
+        </div>
+        <p id="taskDescription"><strong>Dica específica:</strong> Siga a estrutura da tarefa (prep + resposta).</p>
+    </div>
+
+    <div class="part-tabs" style="margin-bottom: 20px;">
+        <button class="part-tab part1 active" onclick="setActivePart('part1')">📘 Tarefa 1 (Independent)</button>
+        <button class="part-tab part2" onclick="setActivePart('part2')">📙 Tarefa 2 (Integrated)</button>
+        <button class="part-tab part3" onclick="setActivePart('part3')">📗 Tarefas 3/4 (Acadêmico)</button>
+    </div>
+
+    <textarea id="speakingAnswer" placeholder="Escreva sua resposta (ou anotações). Para integradas, simule a síntese após ler/ouvir..."></textarea>
+
+    <div class="button-group">
+        <button class="btn btn-primary" onclick="evaluateSpeaking()">📊 Avaliar resposta (Score Estimado)</button>
+        <button class="btn btn-secondary" onclick="clearSpeaking()">🗑️ Limpar texto</button>
+        <button class="btn btn-secondary" onclick="generateRandomSpeakingPrompt()">🔄 Nova Pergunta (2026)</button>
+    </div>
+
+    <div class="microphone-tip">
+        🎙️ <strong>Dica de ouro:</strong> Grave sua resposta e compare com os critérios: Delivery, Language Use, Topic Development.
+    </div>
+
+    <div id="feedbackSpeakingArea" class="feedback-container" style="display: none;"></div>
+</div>
+
+<footer style="text-align:center; margin-top:40px; color:#777;">
+    Material criado para estudo — Edson D'Aguiar<br>
+    <span class="copyright">© @InglêsFácilGratuito</span><br>
+    Baseado no formato oficial TOEFL iBT Speaking e práticas 2026.
+</footer>
+
+<script>
+    // ---------- BANCO DE PERGUNTAS TOEFL 2026 COM ÁUDIO SIMULADO ----------
+    const questionsDB = {
+        part1: [
+            { question: "Do you prefer studying in a quiet library or a busy café? Use specific reasons and examples." },
+            { question: "Some people think that universities should require students to take physical education classes. What is your opinion?" },
+            { question: "Would you rather have a job that pays well but is boring, or a job that is interesting but pays less? Explain." },
+            { question: "Do you agree or disagree with the following statement: Children should start school at an older age. Use examples." },
+            { question: "Some people prefer to spend their vacation in big cities, others prefer natural settings. Which do you prefer?" }
+        ],
+        part2: [
+            { 
+                question: "Reading: University plans to increase tuition for new arts building. Audio: Student opposes. Summarize the student's opinion and reasons.",
+                audio: "I really don't think this tuition increase is justified. The university already has a large endowment, and they could use that money instead. Also, many students are already struggling with the current fees. This will just make it harder for people from low-income families to attend."
+            },
+            { 
+                question: "Reading: Proposal to eliminate late-night bus service. Audio: Student disagrees. Explain the student's position.",
+                audio: "Getting rid of the late-night bus is a terrible idea. A lot of students work evening shifts or have late classes. Without the bus, they'd have to pay for expensive ride-shares. The university should find a way to keep the service running, maybe with a small fee for late-night rides."
+            },
+            { 
+                question: "Reading: New policy requiring freshmen to live on campus. Audio: Student supports. Summarize the student's arguments.",
+                audio: "I think this policy is great. Living on campus helps freshmen adjust to college life and make friends easily. It also makes it easier to participate in campus activities. Many students who lived off-campus their first year felt isolated and missed out."
+            },
+            { 
+                question: "Reading: Plan to replace paper textbooks with digital tablets. Audio: Student expresses concerns. Explain.",
+                audio: "I'm worried about this switch. Digital tablets are expensive, and not everyone can afford them. Also, many students find it harder to concentrate on a screen for long periods. The university should at least offer both options and let students choose."
+            },
+            { 
+                question: "Reading: University to reduce parking spaces for bike lanes. Audio: Student approves. Summarize reasons.",
+                audio: "I'm all for this change. Having more bike lanes will encourage students to cycle, which is healthier and better for the environment. Plus, parking has always been a nightmare. Reducing spaces will also force people to consider alternative transportation."
+            }
+        ],
+        part3: [
+            { 
+                question: "Reading: Definition of 'cognitive dissonance'. Audio: Professor gives an example. Explain how the example illustrates the concept.",
+                audio: "For example, consider a student who knows that smoking is harmful, but continues to smoke. To reduce the discomfort, the student might tell themselves that they'll only smoke for a few more years, or that the health risks are exaggerated. This is a classic case of cognitive dissonance."
+            },
+            { 
+                question: "Reading: Concept of 'natural selection'. Audio: Professor describes a case study. Connect the example to the concept.",
+                audio: "Let's look at the finches in the Galapagos. During a drought, finches with larger beaks were able to crack tough seeds and survive. This led to a shift in the average beak size in the next generation. This is natural selection in action, where environmental pressures shape a population."
+            },
+            { 
+                question: "Reading: 'Social loafing' in group work. Audio: Professor provides a workplace example. Explain the link.",
+                audio: "Imagine a group project at work where one team member contributes very little, expecting others to do the heavy lifting. This often happens when individual effort isn't easily measured. The result is that the team's overall performance suffers, which is the essence of social loafing."
+            },
+            { 
+                question: "Reading: 'Tragedy of the commons'. Audio: Professor uses overfishing as an example. Summarize.",
+                audio: "Consider the fishing industry. Each individual fisherman has an incentive to catch as many fish as possible to maximize profit. But if everyone does this, the fish stocks collapse, harming everyone in the long run. This perfectly illustrates the tragedy of the commons."
+            },
+            { 
+                question: "Reading: 'Emotional intelligence' (EQ). Audio: Professor gives two examples. Explain the relationship.",
+                audio: "A manager with high EQ can sense when an employee is stressed and offer support, boosting morale. Another example is a leader who resolves conflicts by understanding both sides. These cases show how EQ helps build effective relationships, which is key in professional settings."
+            }
+        ]
+    };
+
+    let currentPart = "part1";
+    let currentQuestionObj = null;
+
+    function setActivePart(part) {
+        currentPart = part;
+        document.querySelectorAll('.part-tab').forEach(tab => tab.classList.remove('active'));
+        if (part === 'part1') document.querySelector('.part-tab.part1').classList.add('active');
+        else if (part === 'part2') document.querySelector('.part-tab.part2').classList.add('active');
+        else document.querySelector('.part-tab.part3').classList.add('active');
+        
+        const indicator = document.getElementById('partIndicator');
+        indicator.className = `part-indicator ${part}`;
+        if (part === 'part1') indicator.innerHTML = "📘 Tarefa 1 · Independent (15s prep / 45s fala)";
+        else if (part === 'part2') indicator.innerHTML = "📙 Tarefa 2 · Integrated (Campus)";
+        else indicator.innerHTML = "📗 Tarefas 3/4 · Integrated (Acadêmico)";
+        
+        generateRandomSpeakingPrompt();
+    }
+
+    function generateRandomSpeakingPrompt() {
+        const questionsArray = questionsDB[currentPart];
+        const randomIndex = Math.floor(Math.random() * questionsArray.length);
+        currentQuestionObj = { ...questionsArray[randomIndex], part: currentPart };
+        document.getElementById("promptText").innerHTML = `<strong>📢 Pergunta (${currentPart.toUpperCase()}):</strong> ${currentQuestionObj.question}`;
+        
+        // Exibe áudio simulado para tarefas integradas (part2 e part3)
+        const audioContainer = document.getElementById('audioScriptContainer');
+        const audioContent = document.getElementById('audioScriptContent');
+        if ((currentPart === 'part2' || currentPart === 'part3') && currentQuestionObj.audio) {
+            audioContainer.classList.remove('hidden');
+            audioContent.textContent = currentQuestionObj.audio;
+        } else {
+            audioContainer.classList.add('hidden');
+        }
+
+        let taskMsg = "";
+        if (currentPart === "part1") taskMsg = "🗣️ 15s preparo · 45s resposta. Dê opinião clara + 2 razões + exemplo específico.";
+        else if (currentPart === "part2") taskMsg = "📖 Leitura + 🎧 Áudio (acima). 30s preparo · 60s resposta. Resuma a posição do aluno e motivos.";
+        else taskMsg = "📖 Leitura (conceito) + 🎧 Áudio (acima). 30s preparo · 60s resposta. Explique o conceito e como o exemplo o ilustra.";
+        document.getElementById("taskDescription").innerHTML = taskMsg;
+        document.getElementById("feedbackSpeakingArea").style.display = 'none';
+    }
+
+    function clearSpeaking() {
+        document.getElementById('speakingAnswer').value = '';
+        document.getElementById('feedbackSpeakingArea').style.display = 'none';
+    }
+
+    function toggleCard(card) {
+        const content = card.querySelector('.flashcard-content');
+        if (content) content.classList.toggle('active');
+    }
+
+    function showPart(part) {
+        document.getElementById('part1-flashcards').classList.add('hidden');
+        document.getElementById('part2-flashcards').classList.add('hidden');
+        document.getElementById('part3-flashcards').classList.add('hidden');
+        if (part === 'part1') document.getElementById('part1-flashcards').classList.remove('hidden');
+        else if (part === 'part2') document.getElementById('part2-flashcards').classList.remove('hidden');
+        else document.getElementById('part3-flashcards').classList.remove('hidden');
+        
+        document.querySelectorAll('.part-tab').forEach(tab => tab.classList.remove('active'));
+        if (part === 'part1') document.querySelector('.part-tab.part1').classList.add('active');
+        else if (part === 'part2') document.querySelector('.part-tab.part2').classList.add('active');
+        else document.querySelector('.part-tab.part3').classList.add('active');
+    }
+
+    // AVALIADOR DE RESPOSTA (TOEFL)
+    function evaluateSpeaking() {
+        const answer = document.getElementById('speakingAnswer').value.trim();
+        if (answer.length === 0) {
+            alert("Por favor, escreva sua resposta (ou um esboço) para receber feedback.");
+            return;
+        }
+        if (!currentQuestionObj) generateRandomSpeakingPrompt();
+
+        const wordCount = answer.split(/\s+/).filter(w => w.length > 0).length;
+        
+        // Critérios TOEFL: Delivery, Language Use, Topic Development
+        let deliveryScore = 5, languageScore = 5, topicScore = 5;
+        let deliveryFeedback = [], languageFeedback = [], topicFeedback = [];
+
+        // Delivery (fluência, ritmo)
+        const hasConnectors = /\b(however|moreover|furthermore|consequently|on the other hand|in addition|nevertheless|as a result|for instance|from my perspective|to be honest|well|actually|firstly|secondly|finally|in conclusion)\b/i.test(answer);
+        const sentenceCount = answer.split(/[.!?]\s+/).length;
+        if (currentPart === 'part1') {
+            if (wordCount >= 45 && sentenceCount >= 3) deliveryScore = 7;
+            else deliveryScore = 5;
+            deliveryFeedback.push(deliveryScore >= 7 ? "✅ Fluência boa, resposta organizada." : "⚠️ Para Tarefa 1, expanda com exemplos. 45s = ~75 palavras.");
+        } else if (currentPart === 'part2') {
+            if (wordCount >= 80 && hasConnectors) deliveryScore = 7;
+            else deliveryScore = 5.5;
+            deliveryFeedback.push(deliveryScore >= 7 ? "✅ Síntese clara e bem encadeada." : "⚠️ Para Tarefa 2, use conectivos de contraste e resuma com precisão.");
+        } else {
+            if (wordCount >= 85 && hasConnectors && sentenceCount >= 4) deliveryScore = 7.5;
+            else deliveryScore = 6;
+            deliveryFeedback.push(deliveryScore >= 7 ? "✅ Explicação acadêmica fluente." : "⚠️ Para Tarefas 3/4, foque na relação conceito-exemplo.");
+        }
+
+        // Language Use (vocabulário + gramática)
+        const advancedVocab = /\b(significant|nevertheless|consequently|flexibility|sustainable|proliferation|unprecedented|algorithmic|bias|mitigate|substantial|autonomy|disparity|innovative|trade-off|collaboration|resilience|accountability|net-zero|digital divide|remote work|hybrid|implications|phenomenon|hypothesis|demonstrates|consistent)\b/i.test(answer);
+        const complexStructures = /\b(although|while|whereas|despite|in spite of|even though|so that|provided that|unless|rather than|not only but also|had they|would have|might have)\b/i.test(answer);
+        if (advancedVocab || complexStructures) languageScore = 7;
+        else languageScore = 5.5;
+        languageFeedback.push(advancedVocab || complexStructures ? "✅ Vocabulário e estrutura gramatical variados." : "📖 Enriqueça com termos acadêmicos e estruturas complexas.");
+
+        // Topic Development (coerência, exemplos)
+        const hasExample = /\b(for example|for instance|such as|to illustrate|specifically|particularly)\b/i.test(answer);
+        const hasPosition = /\b(I think|I believe|in my opinion|from my perspective|agree|disagree|prefer|support|oppose)\b/i.test(answer);
+        if (currentPart === 'part1') {
+            if (hasExample && hasPosition) topicScore = 7;
+            else topicScore = 5;
+            topicFeedback.push(topicScore >= 7 ? "✅ Posição clara e exemplos relevantes." : "⚠️ Para Independent, defina sua posição e dê exemplos específicos.");
+        } else if (currentPart === 'part2') {
+            if (hasConnectors && wordCount > 60) topicScore = 7;
+            else topicScore = 5.5;
+            topicFeedback.push(topicScore >= 7 ? "✅ Síntese completa: leitura + áudio integrados." : "⚠️ Para Integrated, ligue claramente a opinião do aluno aos motivos.");
+        } else {
+            if (hasConnectors && wordCount > 70 && hasExample) topicScore = 7.5;
+            else topicScore = 6;
+            topicFeedback.push(topicScore >= 7 ? "✅ Conceito bem explicado e aplicado ao exemplo." : "⚠️ Para Tarefas 3/4, defina o conceito e mostre como o exemplo o comprova.");
+        }
+
+        let predictedScore = ((deliveryScore + languageScore + topicScore) / 3) * 4.3; // 0-30 scale
+        predictedScore = Math.min(30, Math.max(10, Math.round(predictedScore)));
+
+        let scoreMessage = "";
+        if (predictedScore >= 26) scoreMessage = "🌟 Excelente! Nível avançado (26-30). Continue refinando síntese e exemplos.";
+        else if (predictedScore >= 20) scoreMessage = "📈 Bom progresso (20-25). Foco em estrutura e vocabulário acadêmico.";
+        else scoreMessage = "📖 Pratique mais. Use os flashcards para entender cada tarefa e grave suas respostas.";
+
+        let html = `
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 20px;">
+                <div>
+                    <span class="score-badge" style="background:#c45a3220; color:#7a2e17;">📝 ${wordCount} palavras | ${currentPart.toUpperCase()}</span>
+                    <span class="score-badge" style="background:#1a2b4a20; color:#1a2b4a;">🎤 Score TOEFL estimado: ${predictedScore}/30</span>
+                </div>
+            </div>
+            <div class="band-highlight">
+                <strong>💡 ${scoreMessage}</strong><br>
+                <strong>Pergunta (${currentPart}):</strong> ${currentQuestionObj.question.substring(0, 100)}...
+            </div>
+            <h4>🔍 Feedback por critério (TOEFL)</h4>
+            <ul class="criteria-list">
+                <li><strong>🗣️ Delivery (fluência, ritmo):</strong> ${deliveryFeedback.join(' ')}</li>
+                <li><strong>📖 Language Use (vocab+gramática):</strong> ${languageFeedback.join(' ')}</li>
+                <li><strong>📝 Topic Development (coerência/exemplos):</strong> ${topicFeedback.join(' ')}</li>
+            </ul>
+            <div class="example-text">
+                <strong>🎯 Próximos passos por tarefa:</strong><br>
+                • <strong>Tarefa 1:</strong> Treine 15s de preparo, 45s de fala. Use exemplos pessoais.<br>
+                • <strong>Tarefa 2:</strong> Pratique síntese de leitura+áudio. Use "according to" e "however".<br>
+                • <strong>Tarefas 3/4:</strong> Foco na relação conceito-exemplo. Use vocabulário acadêmico.
+            </div>
+        `;
+        const feedbackDiv = document.getElementById('feedbackSpeakingArea');
+        feedbackDiv.innerHTML = html;
+        feedbackDiv.style.display = 'block';
+        feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    window.onload = () => {
+        showPart('part1');
+        setActivePart('part1');
+        const firstCard = document.querySelector('#part1-flashcards .flashcard');
+        if (firstCard) {
+            const content = firstCard.querySelector('.flashcard-content');
+            if (content) content.classList.add('active');
+        }
+    };
+</script>
+</body>
+</html>
